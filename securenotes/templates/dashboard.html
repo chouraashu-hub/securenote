@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · SecureNotes{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Your private dashboard</h1>
+  <p>Hello, <strong>{{ user.name }}</strong> 👋</p>
+
+  <dl class="details">
+    <dt>Name</dt>
+    <dd>{{ user.name }}</dd>
+
+    <dt>Email</dt>
+    <dd>{{ user.email }}</dd>
+
+    <dt>Member since</dt>
+    <dd>{{ user.created_at }}</dd>
+  </dl>
+
+  <p class="muted">
+    This page is only visible while you are logged in. Try opening
+    <code>/dashboard</code> in a private window and you will be sent back here
+    to the login page.
+  </p>
+
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="secondary">Log out</button>
+  </form>
+</section>
+{% endblock %}

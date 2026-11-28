@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up · SecureNotes{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Create your account</h1>
+  <p class="muted">All fields are required.</p>
+
+  {% if errors %}
+    <div class="errors" role="alert">
+      <p><strong>Please fix the following:</strong></p>
+      <ul>
+        {% for error in errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {# novalidate turns off the browser's own checks so the server-side
+     validation is the one doing the work. #}
+  <form method="post" action="{{ url_for('signup') }}" novalidate>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" value="{{ form.name }}"
+           maxlength="80" required autocomplete="name" autofocus>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ form.email }}"
+           maxlength="254" required autocomplete="email">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password"
+           minlength="8" maxlength="128" required autocomplete="new-password">
+    <p class="hint">At least 8 characters. A short passphrase of a few words works well.</p>
+
+    <label for="confirm_password">Confirm password</label>
+    <input id="confirm_password" name="confirm_password" type="password"
+           minlength="8" maxlength="128" required autocomplete="new-password">
+
+    <button type="submit">Create account</button>
+  </form>
+
+  <p class="switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a>.</p>
+</section>
+{% endblock %}
